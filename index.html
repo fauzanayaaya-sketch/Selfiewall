@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selfie Wall Interaktif</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- POPUP AWAL -->
+    <div class="welcome-popup active" id="welcomePopup">
+      <div class="popup-overlay" id="popupOverlay"></div>
+
+      <div class="popup-card">
+        <button class="popup-close" id="closePopupBtn" aria-label="Tutup popup">
+          ×
+        </button>
+
+        <div class="popup-icon">📸</div>
+        <p class="label">Selamat Datang</p>
+        <h2>Ikut tampil di Selfie Wall?</h2>
+        <p>
+          Ambil selfie, tulis pesan singkat, lalu fotomu akan muncul di galeri
+          pengunjung website ini.
+        </p>
+
+        <div class="popup-actions">
+          <button class="btn primary" id="popupStartBtn">Mulai Selfie</button>
+          <button class="btn secondary" id="popupLaterBtn">Nanti Saja</button>
+        </div>
+
+        <small>
+          Kamera hanya aktif setelah kamu memberi izin dari browser.
+        </small>
+      </div>
+    </div>
+
+    <!-- GALERI MELAYANG -->
+    <aside class="floating-gallery-widget" id="floatingGalleryWidget">
+      <button class="floating-close" id="floatingCloseBtn" aria-label="Tutup galeri melayang">×</button>
+
+      <div class="floating-head">
+        <span class="live-dot"></span>
+        <div>
+          <strong>Live Selfie Wall</strong>
+          <small>Foto pengunjung terbaru</small>
+        </div>
+      </div>
+
+      <div class="floating-photos" id="floatingPhotos"></div>
+
+      <a href="#gallery" class="floating-link">Lihat Galeri</a>
+    </aside>
+
+
+    <header class="hero">
+      <nav class="navbar">
+        <div class="brand">
+          <span class="brand-icon">📸</span>
+          <span>Selfie Wall</span>
+        </div>
+
+        <a href="#selfie" class="nav-btn">Ikut Selfie</a>
+      </nav>
+
+      <section class="hero-content">
+        <div class="hero-text">
+          <p class="label">Website Interaktif Pengunjung</p>
+          <h1>Ambil selfie, tulis pesan, lalu tampil di galeri website.</h1>
+          <p>
+            Template ini dibuat untuk demo website interaktif. Foto pengunjung
+            akan disimpan di browser dan langsung muncul di tampilan galeri.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#gallery" class="btn primary">Lihat Galeri</a>
+            <a href="#selfie" class="btn secondary">Mulai Selfie</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="phone-frame">
+            <div class="phone-top"></div>
+            <div class="phone-screen">
+              <div class="mini-card one"></div>
+              <div class="mini-card two"></div>
+              <div class="mini-card three"></div>
+              <p>Live Visitor Wall</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+
+
+      <section class="section gallery-section" id="gallery">
+        <div class="section-heading row-heading">
+          <div>
+            <p class="label">Tampilan Luar Website</p>
+            <h2>Galeri Pengunjung</h2>
+            <p>Foto selfie pengunjung akan tampil sebagai kartu galeri.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="empty-gallery" id="emptyGallery">
+          <span>🖼️</span>
+          <p>Belum ada selfie. Jadilah pengunjung pertama!</p>
+        </div>
+      </section>
+
+      <section class="section" id="selfie">
+        <div class="section-heading">
+          <p class="label">Step Pengunjung</p>
+          <h2>Ambil Selfie</h2>
+          <p>
+            Izinkan akses kamera, ambil foto, isi nama dan pesan pendek, lalu
+            kirim ke galeri.
+          </p>
+        </div>
+
+        <div class="selfie-layout">
+          <div class="camera-card">
+            <div class="camera-box">
+              <video id="video" autoplay playsinline></video>
+              <canvas id="canvas"></canvas>
+
+              <div id="emptyCamera" class="empty-camera">
+                <span>📷</span>
+                <p>Kamera belum aktif</p>
+              </div>
+            </div>
+
+            <div class="camera-actions">
+              <button class="btn primary" id="startCameraBtn">
+                Buka Kamera
+              </button>
+              <button class="btn secondary" id="captureBtn" disabled>
+                Ambil Foto
+              </button>
+              <button class="btn danger" id="retakeBtn" disabled>Ulangi</button>
+            </div>
+
+            <p class="hint">
+              Catatan: fitur kamera biasanya berjalan aman di Live Server,
+              localhost, atau website HTTPS.
+            </p>
+          </div>
+
+          <form class="form-card" id="visitorForm">
+            <h3>Data Pengunjung</h3>
+
+            <label>
+              Nama
+              <input
+                type="text"
+                id="visitorName"
+                placeholder="Contoh: Hilya"
+                maxlength="30"
+                required
+              />
+            </label>
+
+            <label>
+              Pesan singkat
+              <textarea
+                id="visitorMessage"
+                placeholder="Tulis pesan pendek..."
+                maxlength="90"
+                required
+              ></textarea>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="permission" required />
+              <span
+                >Saya setuju foto dan pesan saya ditampilkan di website
+                ini.</span
+              >
+            </label>
+
+            <button type="submit" class="btn primary full" id="submitBtn">
+              Kirim ke Galeri
+            </button>
+
+            <div id="statusText" class="status-text"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        © 2026 Selfie Wall Interaktif. Dibuat dengan HTML, CSS, dan JavaScript.
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
